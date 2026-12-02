@@ -48,7 +48,9 @@ class SpaceMission(BaseModel):
                 elif crew_member.rank is Rank.COMMANDER:
                     has_commander = True
             if not has_commander and not has_captain:
-                raise ValueError("Must have at least one Commander or Captain")
+                raise ValueError(
+                    "Mission must have at least one Commander or Captain"
+                )
 
         if self.duration_days > 365:
             count_experienced = 0
@@ -115,7 +117,7 @@ def main() -> None:
     except ValidationError as e:
         errors = e.errors()
         for error in errors:
-            error_message = error["msg"]
+            error_message = str(error["msg"])
             if error_message.startswith("Value error, "):
                 error_message = error_message.removeprefix("Value error, ")
             print(error_message)

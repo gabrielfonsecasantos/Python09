@@ -65,7 +65,7 @@ def main() -> None:
     except ValidationError as e:
         errors = e.errors()
         for error in errors:
-            error_message = error["msg"]
+            error_message = str(error["msg"])
             if error_message.startswith("Value error, "):
                 error_message = error_message.removeprefix("Value error, ")
             print(error_message)
@@ -97,7 +97,7 @@ def main() -> None:
     except ValidationError as e:
         errors = e.errors()
         for error in errors:
-            error_message = error["msg"]
+            error_message = str(error["msg"])
             if error_message.startswith("Value error, "):
                 error_message = error_message.removeprefix("Value error, ")
             print(error_message)

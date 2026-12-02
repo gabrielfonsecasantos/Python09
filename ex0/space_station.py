@@ -8,7 +8,7 @@ class SpaceStation(BaseModel):
     crew_size: int = Field(ge=1, le=20)
     power_level: float = Field(ge=0.0, le=100.0)
     oxygen_level: float = Field(ge=0.0, le=100.0)
-    last_maintenance: datetime = Field(default=datetime)
+    last_maintenance: datetime
     is_operational: bool = Field(default=True)
     notes: str | None = Field(default=None, max_length=200)
 
@@ -30,7 +30,7 @@ def main() -> None:
     except ValidationError as e:
         errors = e.errors()
         for error in errors:
-            print(error["msg"])
+            print(str(error["msg"]))
         return
 
     print("Valid station created:")
@@ -58,7 +58,7 @@ def main() -> None:
     except ValidationError as e:
         errors = e.errors()
         for error in errors:
-            print(error["msg"])
+            print(str(error["msg"]))
         return
 
     print("Valid station created:")
